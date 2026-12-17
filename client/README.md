@@ -1,19 +1,28 @@
-# React + Vite
+# Campus student directory
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React frontend for the Student API. All student records come from MongoDB through
+the backend; the frontend contains no sample student data.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Start the MongoDB-connected backend: run `npm run dev` in `server`.
+2. In this folder, run `npm install` and `npm run dev`.
+3. Open the local URL printed by Vite (normally `http://localhost:5173`).
 
-## React Compiler
+Vite proxies `/api` requests to `http://localhost:8000`. If your backend uses a
+different port, set `VITE_API_URL=http://localhost:YOUR_PORT/api/v1` in a local
+`.env.local` file in this folder, then restart Vite. Never put database credentials
+or a MongoDB URI in frontend environment variables.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+For production, set `VITE_API_URL` to your public backend URL ending in `/api/v1`
+before building, or configure your host to proxy `/api` to the backend.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Features
 
-## Expanding the ESLint configuration
+- Add, edit, and delete students, with confirmation before deletion.
+- Validate name, email, age (18+), and course before submission.
+- Filter by exact course (case-insensitive), sort by name or age, and paginate.
+- Show loading, empty, success, and error states, with retry for failed reads.
+- Responsive layout, labeled inputs, keyboard navigation, and reduced-motion support.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Run `npm run lint` and `npm run build` to validate the frontend.
